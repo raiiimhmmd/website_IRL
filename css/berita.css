@@ -1,0 +1,525 @@
+/* ============================================================
+   Innova Reborn Lovers — Berita & Artikel Stylesheet
+   ============================================================
+   Sections:
+   01. Nav Active (shared pattern)
+   02. Page Hero
+   03. Filter Bar (shared pattern, extended)
+   04. Berita Layout (main + sidebar)
+   05. Artikel Featured
+   06. Artikel Grid & Cards
+   07. Artikel Placeholder & Badge
+   08. Berita Divider
+   09. Empty State & Load More
+   10. Sidebar
+   11. Responsive — Tablet (≤980px)
+   12. Responsive — Mobile (≤680px)
+   13. Responsive — Small Mobile (≤380px)
+   ============================================================ */
+
+/* ===== 01. NAV ACTIVE ===== */
+.nav-active {
+  color: var(--putih) !important;
+  position: relative;
+}
+.nav-active::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--signal);
+  border-radius: 1px;
+}
+
+/* ===== 02. PAGE HERO ===== */
+.page-hero {
+  padding: 64px 0 52px;
+  background: linear-gradient(180deg, #000 0%, var(--aspal-900) 100%);
+  border-bottom: 1px solid var(--line-700);
+  position: relative;
+  overflow: hidden;
+}
+.page-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 300px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(232,25,44,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.page-hero .eyebrow { margin-bottom: 12px; }
+.page-hero h1 {
+  font-size: clamp(36px, 7vw, 66px);
+  line-height: 1.04;
+  margin-bottom: 14px;
+  font-family: var(--display);
+  font-weight: 800;
+}
+.page-hero-sub {
+  color: var(--putih-dim);
+  font-size: 17px;
+  max-width: 560px;
+  line-height: 1.6;
+}
+
+/* ===== 03. FILTER BAR ===== */
+.filter-bar-wrap {
+  position: sticky;
+  top: 57px;
+  z-index: 40;
+  background: rgba(15,16,18,0.95);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-700);
+  padding: 12px 0;
+}
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.filter-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.filter-tab {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--line-700);
+  color: var(--putih-faint);
+  cursor: pointer;
+  background: transparent;
+  transition: 0.15s;
+}
+.filter-tab.active {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #fff;
+  font-weight: 700;
+}
+.filter-tab:hover:not(.active) {
+  border-color: var(--putih-dim);
+  color: var(--putih);
+}
+.filter-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--aspal-700);
+  border: 1px solid var(--line-700);
+  border-radius: 6px;
+  padding: 8px 14px;
+  flex-shrink: 0;
+  transition: 0.15s;
+}
+.filter-search:focus-within { border-color: var(--putih-dim); }
+.filter-search svg { width: 15px; height: 15px; color: var(--putih-faint); flex-shrink: 0; }
+.filter-search input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--putih);
+  font-family: var(--body);
+  font-size: 13px;
+  width: 200px;
+}
+.filter-search input::placeholder { color: var(--putih-faint); }
+
+/* ===== 04. BERITA LAYOUT ===== */
+.berita-section { padding: 56px 0 80px; }
+.berita-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 48px;
+  align-items: start;
+}
+.berita-main { min-width: 0; }
+
+/* ===== 05. ARTIKEL FEATURED ===== */
+.artikel-featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  background: var(--aspal-800);
+  border: 1px solid var(--line-700);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 40px;
+  transition: border-color 0.18s;
+}
+.artikel-featured:hover { border-color: var(--signal-dim); }
+.artikel-featured-img {
+  position: relative;
+  min-height: 280px;
+}
+.artikel-featured-img .artikel-placeholder {
+  height: 100%;
+  min-height: 280px;
+}
+.artikel-featured-body {
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.artikel-featured-title {
+  font-family: var(--display);
+  font-size: clamp(17px, 2.2vw, 22px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--putih);
+}
+.artikel-excerpt {
+  color: var(--putih-dim);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ===== 06. ARTIKEL GRID & CARDS ===== */
+.artikel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.artikel-card {
+  background: var(--aspal-800);
+  border: 1px solid var(--line-700);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.18s, transform 0.18s;
+}
+.artikel-card:hover {
+  border-color: var(--signal-dim);
+  transform: translateY(-2px);
+}
+.artikel-card-img {
+  position: relative;
+  aspect-ratio: 16/9;
+}
+.artikel-card-body {
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.artikel-card-body h3 {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--putih);
+}
+.artikel-card-body p {
+  color: var(--putih-dim);
+  font-size: 13px;
+  line-height: 1.65;
+  flex: 1;
+}
+.artikel-link {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--signal);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  margin-top: auto;
+  transition: 0.15s;
+}
+.artikel-link:hover { color: var(--putih); }
+
+/* ===== 07. PLACEHOLDER & BADGE ===== */
+.artikel-placeholder {
+  width: 100%;
+  height: 100%;
+  background: hsl(var(--ph-hue, 220), 18%, 14%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: hsl(var(--ph-hue, 220), 20%, 30%);
+}
+.artikel-placeholder svg { width: 32px; height: 32px; }
+
+.artikel-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 3px;
+}
+.artikel-badge.komunitas { background: rgba(232,25,44,0.15);   color: var(--signal);  border: 1px solid rgba(232,25,44,0.3); }
+.artikel-badge.tips      { background: rgba(62,207,142,0.12);  color: var(--green);   border: 1px solid rgba(62,207,142,0.25); }
+.artikel-badge.event     { background: rgba(255,194,51,0.12);  color: var(--hazard);  border: 1px solid rgba(255,194,51,0.25); }
+.artikel-badge.otomotif  { background: rgba(100,180,255,0.12); color: #64b4ff;        border: 1px solid rgba(100,180,255,0.25); }
+
+/* ===== 08. META & DIVIDER ===== */
+.artikel-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.artikel-date, .artikel-author, .artikel-read {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--putih-faint);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.artikel-date svg { width: 11px; height: 11px; }
+.artikel-author::before,
+.artikel-read::before {
+  content: "·";
+  color: var(--line-700);
+}
+
+.berita-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.berita-divider::before,
+.berita-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-700);
+}
+.berita-divider span {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--putih-faint);
+  white-space: nowrap;
+}
+
+/* ===== 09. EMPTY STATE & LOAD MORE ===== */
+.berita-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--putih-faint);
+}
+.berita-empty svg {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 14px;
+  display: block;
+  opacity: 0.3;
+}
+.berita-empty p {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.load-more-wrap {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+.btn-load-more {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--putih-faint);
+  background: transparent;
+  border: 1px solid var(--line-700);
+  border-radius: 4px;
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: 0.15s;
+  letter-spacing: 0.04em;
+}
+.btn-load-more:hover {
+  color: var(--putih);
+  border-color: var(--putih-dim);
+}
+
+/* ===== 10. SIDEBAR ===== */
+.berita-sidebar {
+  position: sticky;
+  top: 110px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.sidebar-card {
+  background: var(--aspal-800);
+  border: 1px solid var(--line-700);
+  border-radius: 10px;
+  padding: 20px;
+}
+.sidebar-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--putih-faint);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-700);
+}
+
+/* Sidebar kategori */
+.sidebar-kategori {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.skat-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  border: none;
+  color: var(--putih-dim);
+  font-family: var(--body);
+  font-size: 13.5px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.15s;
+  text-align: left;
+}
+.skat-btn span {
+  font-family: var(--mono);
+  font-size: 11px;
+  background: var(--aspal-700);
+  padding: 2px 7px;
+  border-radius: 10px;
+  color: var(--putih-faint);
+}
+.skat-btn:hover, .skat-btn.active {
+  background: var(--aspal-700);
+  color: var(--putih);
+}
+.skat-btn.active span {
+  background: var(--signal);
+  color: #fff;
+}
+
+/* Sidebar populer */
+.sidebar-populer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pop-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  text-decoration: none;
+  color: var(--putih-dim);
+  transition: 0.15s;
+}
+.pop-item:hover { color: var(--putih); }
+.pop-num {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--line-700);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 24px;
+}
+.pop-item:hover .pop-num { color: var(--signal-dim); }
+.pop-text strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 3px;
+  color: inherit;
+}
+.pop-text span {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--putih-faint);
+}
+
+/* ===== 11. RESPONSIVE — TABLET (≤980px) ===== */
+@media (max-width: 980px) {
+  .berita-layout {
+    grid-template-columns: 1fr;
+  }
+  .berita-sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .sidebar-sosmed {
+    grid-column: span 2;
+  }
+  .artikel-featured {
+    grid-template-columns: 1fr;
+  }
+  .artikel-featured-img {
+    min-height: 220px;
+  }
+  .artikel-featured-img .artikel-placeholder {
+    min-height: 220px;
+  }
+  .filter-search input { width: 160px; }
+}
+
+/* ===== 12. RESPONSIVE — MOBILE (≤680px) ===== */
+@media (max-width: 680px) {
+  .page-hero { padding: 44px 0 40px; }
+  .page-hero h1 { font-size: clamp(30px, 9vw, 44px); }
+  .page-hero-sub { font-size: 16px; }
+
+  .filter-bar-wrap { top: 56px; padding: 10px 0; }
+  .filter-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .filter-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .filter-tabs::-webkit-scrollbar { display: none; }
+  .filter-tab { flex-shrink: 0; }
+  .filter-search { width: 100%; }
+  .filter-search input { width: 100%; }
+
+  .berita-section { padding: 40px 0 60px; }
+  .artikel-featured {
+    grid-template-columns: 1fr;
+  }
+  .artikel-featured-img { min-height: 180px; }
+  .artikel-featured-img .artikel-placeholder { min-height: 180px; }
+  .artikel-featured-body { padding: 20px 18px; }
+  .artikel-grid { grid-template-columns: 1fr; }
+
+  .berita-sidebar {
+    grid-template-columns: 1fr;
+  }
+  .sidebar-sosmed { grid-column: span 1; }
+}
+
+/* ===== 13. RESPONSIVE — SMALL MOBILE (≤380px) ===== */
+@media (max-width: 380px) {
+  .artikel-featured-body { padding: 16px 14px; }
+  .artikel-card-body { padding: 14px 14px 16px; }
+}

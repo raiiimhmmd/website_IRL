@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Berita & Artikel — Innova Reborn Lovers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/berita.css" />
+  </head>
+  <body>
+    <div class="texture"></div>
+
+    <!-- Nav dimuat oleh components.js -->
+    <div id="nav-placeholder"></div>
+
+    <main>
+
+      <!-- PAGE HERO -->
+      <section class="page-hero">
+        <div class="wrap">
+          <div class="eyebrow">Informasi Komunitas</div>
+          <h1>Berita & <span class="text-lovers">Artikel</span></h1>
+          <p class="page-hero-sub">
+            Update terbaru seputar komunitas, tips perawatan Innova Reborn, dan liputan event dari seluruh chapter IRL.
+          </p>
+        </div>
+      </section>
+
+      <!-- FILTER BAR -->
+      <div class="filter-bar-wrap">
+        <div class="wrap">
+          <div class="filter-bar">
+            <div class="filter-tabs" id="filterTabs">
+              <button class="filter-tab active" data-filter="semua">Semua</button>
+              <button class="filter-tab" data-filter="komunitas">Komunitas</button>
+              <button class="filter-tab" data-filter="tips">Tips & Trik</button>
+              <button class="filter-tab" data-filter="event">Liputan Event</button>
+              <button class="filter-tab" data-filter="otomotif">Otomotif</button>
+            </div>
+            <div class="filter-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+              </svg>
+              <input type="text" id="searchInput" placeholder="Cari artikel…" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KONTEN BERITA -->
+      <section class="berita-section">
+        <div class="wrap">
+          <div class="berita-layout">
+
+            <!-- MAIN CONTENT -->
+            <div class="berita-main">
+
+              <!-- ARTIKEL FEATURED -->
+              <article class="artikel-featured reveal" data-kategori="komunitas">
+                <div class="artikel-featured-img">
+                  <div class="artikel-placeholder" style="--ph-hue:220;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+                  </div>
+                  <span class="artikel-badge komunitas">Komunitas</span>
+                </div>
+                <div class="artikel-featured-body">
+                  <div class="artikel-meta">
+                    <span class="artikel-date">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+                      20 Juli 2026
+                    </span>
+                    <span class="artikel-author">Admin IRL</span>
+                    <span class="artikel-read">8 mnt baca</span>
+                  </div>
+                  <h2 class="artikel-featured-title">
+                    IRL Resmi Buka Pendaftaran Chapter ke-43 di Kalimantan Timur
+                  </h2>
+                  <p class="artikel-excerpt">
+                    Setelah melalui proses verifikasi selama tiga bulan, komunitas Innova Reborn Lovers secara resmi membuka pendaftaran chapter baru di Balikpapan, Kalimantan Timur. Ini menjadi chapter ke-43 yang bergabung dalam jaringan IRL nasional dan menandai ekspansi pertama komunitas ke wilayah Kalimantan.
+                  </p>
+                  <a href="#" class="btn btn-ghost btn-sm">Baca selengkapnya →</a>
+                </div>
+              </article>
+
+              <!-- DIVIDER -->
+              <div class="berita-divider">
+                <span>Artikel Terbaru</span>
+              </div>
+
+              <!-- ARTIKEL GRID -->
+              <div class="artikel-grid" id="artikelGrid">
+
+                <article class="artikel-card reveal" data-kategori="tips">
+                  <div class="artikel-card-img">
+                    <div class="artikel-placeholder" style="--ph-hue:140;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+                    </div>
+                    <span class="artikel-badge tips">Tips & Trik</span>
+                  </div>
+                  <div class="artikel-card-body">
+                    <div class="artikel-meta">
+                      <span class="artikel-date">18 Juli 2026</span>
+                      <span class="artikel-read">5 mnt baca</span>
+                    </div>
+                    <h3>Panduan Perawatan AC Innova Reborn di Musim Hujan</h3>
+                    <p>Kelembapan tinggi bisa mempengaruhi performa AC. Berikut 7 langkah perawatan yang wajib dilakukan anggota IRL saat memasuki musim penghujan.</p>
+                    <a href="#" class="artikel-link">Baca →</a>
+                  </div>
+                </article>
+
+                <article class="artikel-card reveal" data-kategori="event">
+                  <div class="artikel-card-img">
+                    <div class="artikel-placeholder" style="--ph-hue:10;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+                    </div>
+                    <span class="artikel-badge event">Liputan Event</span>
+                  </div>
+                  <div class="artikel-card-body">
+                    <div class="artikel-meta">
+                      <span class="artikel-date">15 Juli 2026</span>
+                      <span class="artikel-read">6 mnt baca</span>
+                    </div>
+                    <h3>Liputan Kopdar Akbar Dago — 214 Kendaraan Hadir</h3>
+                    <p>Rekor baru tercipta di Kopdar Akbar Dago, Bandung. Sebanyak 214 unit Innova Reborn memenuhi Jalan Dago Atas dalam event terbesar chapter Bandung sepanjang sejarah.</p>
+                    <a href="#" class="artikel-link">Baca →</a>
+                  </div>
+                </article>
+
+                <article class="artikel-card reveal" data-kategori="otomotif">
+                  <div class="artikel-card-img">
+                    <div class="artikel-placeholder" style="--ph-hue:260;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+                    </div>
+                    <span class="artikel-badge otomotif">Otomotif</span>
+                  </div>
+                  <div class="artikel-card-body">
+                    <div class="artikel-meta">
+                      <span class="artikel-date">12 Juli 2026</span>
+                      <span class="artikel-read">7 mnt baca</span>
+                    </div>
+                    <h3>Recall TSB Innova Reborn 2024 — Ini yang Perlu Kamu Tahu</h3>
+                    <p>Toyota Indonesia merilis Technical Service Bulletin untuk unit Innova Reborn produksi 2024. Admin IRL merangkum poin penting dan langkah yang perlu diambil pemilik kendaraan.</p>
+                    <a href="#" class="artikel-link">Baca →</a>
+                  </div>
+                </article>
+
+                <article class="artikel-card reveal" data-kategori="komunitas">
+                  <div class="artikel-card-img">
+                    <div class="artikel-placeholder" style="--ph-hue:300;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+                    </div>
+                    <span class="artikel-badge komunitas">Komunitas</span>
+                  </div>
+                  <div class="artikel-card-body">
+                    <div class="artikel-meta">
+                      <span class="artikel-date">8 Juli 2026</span>
+                      <span class="artikel-read">4 mnt baca</span>
+                    </div>
+                    <h3>Pengurus Baru IRL Periode 2026–2028 Resmi Dilantik</h3>
+                    <p>Musyawarah nasional IRL telah menetapkan struktur pengurus baru. Berikut susunan lengkap kepengurusan komunitas periode 2026–2028 beserta program kerja prioritas.</p>
+                    <a href="#" class="artikel-link">Baca →</a>
+                  </div>
+                </article>
+
+                <article class="artikel-card reveal" data-kategori="tips">
+                  <div class="artikel-card-img">
+                    <div class="artikel-placeholder" style="--ph-hue:40;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+                    </div>
+                    <span class="artikel-badge tips">Tips & Trik</span>
+                  </div>
+                  <div class="artikel-card-body">
+                    <div class="artikel-meta">
+                      <span class="artikel-date">5 Juli 2026</span>
+                      <span class="artikel-read">9 mnt baca</span>
+                    </div>
+                    <h3>Upgrade Audio Innova Reborn: Head Unit, Subwoofer & Tuning</h3>
+                    <p>Panduan lengkap upgrade sistem audio untuk Innova Reborn G, V, dan Q. Dari pemilihan head unit aftermarket hingga tips tuning DSP agar suara tetap natural.</p>
+                    <a href="#" class="artikel-link">Baca →</a>
+                  </div>
+                </article>
+
+                <article class="artikel-card reveal" data-kategori="event">
+                  <div class="artikel-card-img">
+                    <div class="artikel-placeholder" style="--ph-hue:180;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+                    </div>
+                    <span class="artikel-badge event">Liputan Event</span>
+                  </div>
+                  <div class="artikel-card-body">
+                    <div class="artikel-meta">
+                      <span class="artikel-date">2 Juli 2026</span>
+                      <span class="artikel-read">5 mnt baca</span>
+                    </div>
+                    <h3>Touring Bromo Sunrise: 86 Kendaraan Taklukkan Jalur Sulit</h3>
+                    <p>Konvoi subuh dari Surabaya menuju Penanjakan Bromo. Simak catatan perjalanan, rute yang dilalui, dan momen-momen terbaik yang diabadikan peserta.</p>
+                    <a href="#" class="artikel-link">Baca →</a>
+                  </div>
+                </article>
+
+              </div><!-- end artikel-grid -->
+
+              <!-- EMPTY STATE -->
+              <div class="berita-empty" id="beritaEmpty" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                <p>Tidak ada artikel yang cocok dengan pencarian ini.</p>
+              </div>
+
+              <!-- LOAD MORE -->
+              <div class="load-more-wrap">
+                <button class="btn-load-more">Muat lebih banyak artikel</button>
+              </div>
+
+            </div><!-- end berita-main -->
+
+            <!-- SIDEBAR -->
+            <aside class="berita-sidebar">
+
+              <!-- KATEGORI -->
+              <div class="sidebar-card reveal">
+                <h4 class="sidebar-title">Kategori</h4>
+                <ul class="sidebar-kategori">
+                  <li><button data-filter="semua" class="skat-btn active">Semua Artikel <span>7</span></button></li>
+                  <li><button data-filter="komunitas" class="skat-btn">Komunitas <span>2</span></button></li>
+                  <li><button data-filter="tips" class="skat-btn">Tips & Trik <span>2</span></button></li>
+                  <li><button data-filter="event" class="skat-btn">Liputan Event <span>2</span></button></li>
+                  <li><button data-filter="otomotif" class="skat-btn">Otomotif <span>1</span></button></li>
+                </ul>
+              </div>
+
+              <!-- ARTIKEL POPULER -->
+              <div class="sidebar-card reveal">
+                <h4 class="sidebar-title">Populer</h4>
+                <div class="sidebar-populer">
+                  <a href="#" class="pop-item">
+                    <span class="pop-num">01</span>
+                    <div class="pop-text">
+                      <strong>Recall TSB Innova Reborn 2024</strong>
+                      <span>12 Juli 2026 · Otomotif</span>
+                    </div>
+                  </a>
+                  <a href="#" class="pop-item">
+                    <span class="pop-num">02</span>
+                    <div class="pop-text">
+                      <strong>Panduan Perawatan AC di Musim Hujan</strong>
+                      <span>18 Juli 2026 · Tips & Trik</span>
+                    </div>
+                  </a>
+                  <a href="#" class="pop-item">
+                    <span class="pop-num">03</span>
+                    <div class="pop-text">
+                      <strong>Chapter ke-43 Dibuka di Kaltim</strong>
+                      <span>20 Juli 2026 · Komunitas</span>
+                    </div>
+                  </a>
+                  <a href="#" class="pop-item">
+                    <span class="pop-num">04</span>
+                    <div class="pop-text">
+                      <strong>Upgrade Audio Innova Reborn</strong>
+                      <span>5 Juli 2026 · Tips & Trik</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <!-- IKUTI KAMI -->
+              <div class="sidebar-card sidebar-sosmed reveal">
+                <h4 class="sidebar-title">Ikuti Kami</h4>
+                <a href="https://linktr.ee/innovarebornlovers?utm_source=linktree_profile_share&ltsid=2aa9d18d-457b-47e2-b3f4-977a86bdc0b4" target="_blank" class="btn btn-primary" style="width:100%;justify-content:center;">
+                  Buka Linktree IRL →
+                </a>
+              </div>
+
+            </aside>
+
+          </div><!-- end berita-layout -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <!-- Footer dimuat oleh components.js -->
+    <div id="footer-placeholder"></div>
+
+    <script src="js/components.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/berita.js"></script>
+  </body>
+</html>
